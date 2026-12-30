@@ -1,0 +1,5592 @@
+{
+  "components": {
+    "schemas": {
+      "AcademicCalendar": {
+        "additionalProperties": false,
+        "properties": {
+          "holidays": {
+            "items": {
+              "$ref": "#/components/schemas/Holiday"
+            },
+            "title": "Holidays",
+            "type": "array"
+          },
+          "week_one_monday": {
+            "format": "date",
+            "title": "Week One Monday",
+            "type": "string"
+          }
+        },
+        "required": [
+          "week_one_monday"
+        ],
+        "title": "AcademicCalendar",
+        "type": "object"
+      },
+      "AssignedBy": {
+        "enum": [
+          "rule",
+          "user"
+        ],
+        "title": "AssignedBy",
+        "type": "string"
+      },
+      "AssignmentDetail": {
+        "additionalProperties": false,
+        "properties": {
+          "allowed_extensions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Allowed Extensions",
+            "type": "array"
+          },
+          "assessment_kind": {
+            "default": "assignment",
+            "enum": [
+              "assignment",
+              "quiz",
+              "exam"
+            ],
+            "title": "Assessment Kind",
+            "type": "string"
+          },
+          "canvas_id": {
+            "exclusiveMinimum": 0.0,
+            "title": "Canvas Id",
+            "type": "integer"
+          },
+          "course_id": {
+            "exclusiveMinimum": 0.0,
+            "title": "Course Id",
+            "type": "integer"
+          },
+          "description": {
+            "description": "来自 Canvas 的作业说明 HTML，展示前需清理或转为纯文本",
+            "title": "Description",
+            "type": "string"
+          },
+          "done_override": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Done Override"
+          },
+          "due_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due At"
+          },
+          "group": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AssignmentGroup"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "group_name": {
+            "title": "Group Name",
+            "type": "string"
+          },
+          "group_weight": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Group Weight"
+          },
+          "guide": {
+            "$ref": "#/components/schemas/WeekDoc"
+          },
+          "html_url": {
+            "title": "Html Url",
+            "type": "string"
+          },
+          "id": {
+            "exclusiveMinimum": 0.0,
+            "title": "Id",
+            "type": "integer"
+          },
+          "module_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Canvas 作业所在模块，多个模块时优先选择有明确周次的模块",
+            "title": "Module Name"
+          },
+          "offline": {
+            "title": "Offline",
+            "type": "boolean"
+          },
+          "omit_from_final_grade": {
+            "title": "Omit From Final Grade",
+            "type": "boolean"
+          },
+          "points": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Points"
+          },
+          "rubric": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Rubric",
+            "type": "array"
+          },
+          "scope_guide": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AssignmentScopeGuide"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "submission_state": {
+            "title": "Submission State",
+            "type": "string"
+          },
+          "submission_types": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Submission Types",
+            "type": "array"
+          },
+          "suggestions": {
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "title": "Suggestions",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "week": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "依次按模块、标题、同周附件确定。仅与课程已有周次匹配时展示在周内",
+            "title": "Week"
+          }
+        },
+        "required": [
+          "id",
+          "course_id",
+          "canvas_id",
+          "title",
+          "due_at",
+          "points",
+          "html_url",
+          "submission_state",
+          "done_override",
+          "sources",
+          "rubric",
+          "group",
+          "group_name",
+          "group_weight",
+          "submission_types",
+          "omit_from_final_grade",
+          "offline",
+          "guide",
+          "description",
+          "allowed_extensions",
+          "suggestions"
+        ],
+        "title": "AssignmentDetail",
+        "type": "object"
+      },
+      "AssignmentGroup": {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "exclusiveMinimum": 0.0,
+            "title": "Count",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "weight": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weight"
+          }
+        },
+        "required": [
+          "name",
+          "weight",
+          "count"
+        ],
+        "title": "AssignmentGroup",
+        "type": "object"
+      },
+      "AssignmentItem": {
+        "additionalProperties": false,
+        "properties": {
+          "assessment_kind": {
+            "default": "assignment",
+            "enum": [
+              "assignment",
+              "quiz",
+              "exam"
+            ],
+            "title": "Assessment Kind",
+            "type": "string"
+          },
+          "canvas_id": {
+            "exclusiveMinimum": 0.0,
+            "title": "Canvas Id",
+            "type": "integer"
+          },
+          "course_id": {
+            "exclusiveMinimum": 0.0,
+            "title": "Course Id",
+            "type": "integer"
+          },
+          "done_override": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Done Override"
+          },
+          "due_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due At"
+          },
+          "group": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AssignmentGroup"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "group_name": {
+            "title": "Group Name",
+            "type": "string"
+          },
+          "group_weight": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Group Weight"
+          },
+          "guide": {
+            "$ref": "#/components/schemas/WeekDoc"
+          },
+          "html_url": {
+            "title": "Html Url",
+            "type": "string"
+          },
+          "id": {
+            "exclusiveMinimum": 0.0,
+            "title": "Id",
+            "type": "integer"
+          },
+          "module_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Canvas 作业所在模块，多个模块时优先选择有明确周次的模块",
+            "title": "Module Name"
+          },
+          "offline": {
+            "title": "Offline",
+            "type": "boolean"
+          },
+          "omit_from_final_grade": {
+            "title": "Omit From Final Grade",
+            "type": "boolean"
+          },
+          "points": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Points"
+          },
+          "rubric": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Rubric",
+            "type": "array"
+          },
+          "scope_guide": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AssignmentScopeGuide"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "submission_state": {
+            "title": "Submission State",
+            "type": "string"
+          },
+          "submission_types": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Submission Types",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "week": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "依次按模块、标题、同周附件确定。仅与课程已有周次匹配时展示在周内",
+            "title": "Week"
+          }
+        },
+        "required": [
+          "id",
+          "course_id",
+          "canvas_id",
+          "title",
+          "due_at",
+          "points",
+          "html_url",
+          "submission_state",
+          "done_override",
+          "group",
+          "group_name",
+          "group_weight",
+          "submission_types",
+          "omit_from_final_grade",
+          "offline",
+          "guide"
+        ],
+        "title": "AssignmentItem",
+        "type": "object"
+      },
+      "AssignmentPatch": {
+        "additionalProperties": false,
+        "properties": {
+          "done_override": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "null 恢复跟随 Canvas 的提交状态",
+            "title": "Done Override"
+          }
+        },
+        "required": [
+          "done_override"
+        ],
+        "title": "AssignmentPatch",
+        "type": "object"
+      },
+      "AssignmentScopeGuide": {
+        "additionalProperties": false,
+        "properties": {
+          "has_rollup": {
+            "title": "Has Rollup",
+            "type": "boolean"
+          },
+          "lecture_weeks": {
+            "items": {
+              "exclusiveMinimum": 0.0,
+              "type": "integer"
+            },
+            "title": "Lecture Weeks",
+            "type": "array"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "recommended_slides": {
+            "items": {
+              "$ref": "#/components/schemas/ScopeSlideRef"
+            },
+            "title": "Recommended Slides",
+            "type": "array"
+          },
+          "review_weeks": {
+            "items": {
+              "exclusiveMinimum": 0.0,
+              "type": "integer"
+            },
+            "title": "Review Weeks",
+            "type": "array"
+          },
+          "weeks": {
+            "description": "按排课和资料推断的建议复习周次，并非官方考试范围",
+            "items": {
+              "exclusiveMinimum": 0.0,
+              "type": "integer"
+            },
+            "title": "Weeks",
+            "type": "array"
+          },
+          "weight_summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weight Summary"
+          }
+        },
+        "required": [
+          "weeks",
+          "weight_summary",
+          "recommended_slides",
+          "has_rollup",
+          "review_weeks",
+          "lecture_weeks",
+          "note"
+        ],
+        "title": "AssignmentScopeGuide",
+        "type": "object"
+      },
+      "BatchCancelRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "job_ids": {
+            "items": {
+              "exclusiveMinimum": 0.0,
+              "maximum": 9.223372036854776e+18,
+              "type": "integer"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Job Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "job_ids"
+        ],
+        "title": "BatchCancelRequest",
+        "type": "object"
+      },
+      "BatchCancelResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "cancelled": {
+            "items": {
+              "exclusiveMinimum": 0.0,
+              "type": "integer"
+            },
+            "title": "Cancelled",
+            "type": "array"
+          },
+          "unchanged": {
+            "items": {
+              "exclusiveMinimum": 0.0,
+              "type": "integer"
+            },
+            "title": "Unchanged",
+            "type": "array"
+          }
+        },
+        "required": [
+          "cancelled",
+          "unchanged"
+        ],
+        "title": "BatchCancelResponse",
+        "type": "object"
+      },
+      "BatchStudyDocCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/BatchStudyDocItem"
+            },
+            "maxItems": 30,
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/StudyDocMode"
+          }
+        },
+        "required": [
+          "items",
+          "mode"
+        ],
+        "title": "BatchStudyDocCreate",
+        "type": "object"
+      },
+      "BatchStudyDocCreated": {
+        "additionalProperties": false,
+        "properties": {
+          "bundle": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Bundle"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "doc_id": {
+            "exclusiveMinimum": 0.0,
+            "title": "Doc Id",
+            "type": "integer"
+          },
+          "estimated_chars": {
+            "description": "所选清洗文本的字符数，不含提示词",
+            "minimum": 0.0,
+            "title": "Estimated Chars",
+            "type": "integer"
+          },
+          "job_id": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Job Id"
+          },
+          "kind": {
+            "enum": [
+              "preview",
+              "review",
+              "lecture"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "awaiting_paste"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "week": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 9.223372036854776e+18,
+            "title": "Week",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "week",
+          "kind",
+          "doc_id",
+          "status",
+          "estimated_chars",
+          "job_id",
+          "bundle"
+        ],
+        "title": "BatchStudyDocCreated",
+        "type": "object"
+      },
+      "BatchStudyDocItem": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "preview",
+              "review",
+              "lecture"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "week": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 9.223372036854776e+18,
+            "title": "Week",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "week",
+          "kind"
+        ],
+        "title": "BatchStudyDocItem",
+        "type": "object"
+      },
+      "BatchStudyDocResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "created": {
+            "items": {
+              "$ref": "#/components/schemas/BatchStudyDocCreated"
+            },
+            "title": "Created",
+            "type": "array"
+          },
+          "skipped": {
+            "items": {
+              "$ref": "#/components/schemas/BatchStudyDocSkipped"
+            },
+            "title": "Skipped",
+            "type": "array"
+          },
+          "total_estimated_chars": {
+            "minimum": 0.0,
+            "title": "Total Estimated Chars",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "created",
+          "skipped",
+          "total_estimated_chars"
+        ],
+        "title": "BatchStudyDocResponse",
+        "type": "object"
+      },
+      "BatchStudyDocSkipped": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "preview",
+              "review",
+              "lecture"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "week": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 9.223372036854776e+18,
+            "title": "Week",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "week",
+          "kind",
+          "code",
+          "message"
+        ],
+        "title": "BatchStudyDocSkipped",
+        "type": "object"
+      },
+      "Body_upload_source_api_sources_post": {
+        "properties": {
+          "assignment_id": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assignment Id"
+          },
+          "course_id": {
+            "exclusiveMinimum": 0.0,
+            "title": "Course Id",
+            "type": "integer"
+          },
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "format": "binary",
+            "title": "File",
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/SourceKind"
+          },
+          "week": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Week"
+          }
+        },
+        "required": [
+          "file",
+          "course_id",
+          "kind"
+        ],
+        "title": "Body_upload_source_api_sources_post",
+        "type": "object"
+      },
+      "Bundle": {
+        "additionalProperties": false,
+        "properties": {
+          "attach_originals": {
+            "description": "需手动附上的扫描件文件名",
+            "items": {
+              "type": "string"
+            },
+            "title": "Attach Originals",
+            "type": "array"
+          },
+          "chars": {
+            "minimum": 0.0,
+            "title": "Chars",
+            "type": "integer"
+          },
+          "copy_text": {
+            "description": "完整提示词，或下载附件后使用的触发语",
+            "title": "Copy Text",
+            "type": "string"
+          },
+          "delivery": {
+            "enum": [
+              "clipboard",
+              "file"
+            ],
+            "title": "Delivery",
+            "type": "string"
+          }
+        },
+        "required": [
+          "delivery",
+          "chars",
+          "copy_text",
+          "attach_originals"
+        ],
+        "title": "Bundle",
+        "type": "object"
+      },
+      "CanvasTokenStatus": {
+        "additionalProperties": false,
+        "properties": {
+          "configured": {
+            "title": "Configured",
+            "type": "boolean"
+          },
+          "expires_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires On"
+          }
+        },
+        "required": [
+          "configured",
+          "expires_on"
+        ],
+        "title": "CanvasTokenStatus",
+        "type": "object"
+      },
+      "ChangedEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "course_id": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Course Id"
+          },
+          "scope": {
+            "enum": [
+              "sources",
+              "study_docs",
+              "assignments",
+              "courses",
+              "recording_rollup"
+            ],
+            "title": "Scope",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scope",
+          "course_id"
+        ],
+        "title": "ChangedEvent",
+        "type": "object"
+      },
+      "Course": {
+        "additionalProperties": false,
+        "properties": {
+          "active": {
+            "title": "Active",
+            "type": "boolean"
+          },
+          "canvas_id": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Canvas Id"
+          },
+          "code": {
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "id": {
+            "exclusiveMinimum": 0.0,
+            "title": "Id",
+            "type": "integer"
+          },
+          "last_synced_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Synced At"
+          },
+          "name": {
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "time_zone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Time Zone"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "id",
+          "canvas_id",
+          "time_zone",
+          "active",
+          "last_synced_at"
+        ],
+        "title": "Course",
+        "type": "object"
+      },
+      "CourseCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "name": {
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "name"
+        ],
+        "title": "CourseCreate",
+        "type": "object"
+      },
+      "CourseModuleGroup": {
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "module",
+              "assignment",
+              "page",
+              "unsorted"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/SourceSummary"
+            },
+            "title": "Sources",
+            "type": "array"
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "kind",
+          "sources"
+        ],
+        "title": "CourseModuleGroup",
+        "type": "object"
+      },
+      "CoursePatch": {
+        "additionalProperties": false,
+        "properties": {
+          "active": {
+            "title": "Active",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "active"
+        ],
+        "title": "CoursePatch",
+        "type": "object"
+      },
+      "CourseRef": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "id": {
+            "exclusiveMinimum": 0.0,
+            "title": "Id",
+            "type": "integer"
+          },
+          "name": {
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "id"
+        ],
+        "title": "CourseRef",
+        "type": "object"
+      },
+      "CourseWeek": {
+        "additionalProperties": false,
+        "properties": {
+          "lecture": {
+            "$ref": "#/components/schemas/WeekDoc"
+          },
+          "preview": {
+            "$ref": "#/components/schemas/WeekDoc"
+          },
+          "review": {
+            "$ref": "#/components/schemas/WeekDoc"
+          },
+          "slide_chars": {
+            "default": 0,
+            "description": "可用课件缓存字符数，不含扫描件",
+            "minimum": 0.0,
+            "title": "Slide Chars",
+            "type": "integer"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/SourceSummary"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "transcript_chars": {
+            "default": 0,
+            "description": "可用字幕缓存字符数",
+            "minimum": 0.0,
+            "title": "Transcript Chars",
+            "type": "integer"
+          },
+          "week": {
+            "exclusiveMinimum": 0.0,
+            "title": "Week",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "week",
+          "sources",
+          "preview",
+          "review",
+          "lecture"
+        ],
+        "title": "CourseWeek",
+        "type": "object"
+      },
+      "CourseWeeksResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "course": {
+            "$ref": "#/components/schemas/CourseRef"
+          },
+          "module_groups": {
+            "description": "非周次资料按 Canvas 模块顺序分组，其后依次为作业、首页和未归类，省略空组",
+            "items": {
+              "$ref": "#/components/schemas/CourseModuleGroup"
+            },
+            "title": "Module Groups",
+            "type": "array"
+          },
+          "weeks": {
+            "items": {
+              "$ref": "#/components/schemas/CourseWeek"
+            },
+            "title": "Weeks",
+            "type": "array"
+          }
+        },
+        "required": [
+          "course",
+          "weeks",
+          "module_groups"
+        ],
+        "title": "CourseWeeksResponse",
+        "type": "object"
+      },
+      "EchoClaimRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "course_id": {
+            "exclusiveMinimum": 0.0,
+            "title": "Course Id",
+            "type": "integer"
+          },
+          "directory": {
+            "description": "EchoTranscripts 下的一级目录名",
+            "minLength": 1,
+            "title": "Directory",
+            "type": "string"
+          }
+        },
+        "required": [
+          "directory",
+          "course_id"
+        ],
+        "title": "EchoClaimRequest",
+        "type": "object"
+      },
+      "EchoScanResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "added": {
+            "minimum": 0.0,
+            "title": "Added",
+            "type": "integer"
+          },
+          "unclaimed": {
+            "minimum": 0.0,
+            "title": "Unclaimed",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "added",
+          "unclaimed"
+        ],
+        "title": "EchoScanResponse",
+        "type": "object"
+      },
+      "ErrorDetail": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "examples": [
+              "canvas_unauthorized"
+            ],
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "examples": [
+              "Canvas 令牌已失效，请更新"
+            ],
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorDetail",
+        "type": "object"
+      },
+      "ErrorResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorDetail"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse",
+        "type": "object"
+      },
+      "GenerateStage": {
+        "enum": [
+          "reading",
+          "mapping",
+          "writing",
+          "checking",
+          "rendering"
+        ],
+        "title": "GenerateStage",
+        "type": "string"
+      },
+      "GuideRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "$ref": "#/components/schemas/StudyDocMode"
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "title": "GuideRequest",
+        "type": "object"
+      },
+      "HealthResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "pid": {
+            "exclusiveMinimum": 0.0,
+            "title": "Pid",
+            "type": "integer"
+          },
+          "status": {
+            "const": "ok",
+            "title": "Status",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "version",
+          "pid"
+        ],
+        "title": "HealthResponse",
+        "type": "object"
+      },
+      "Holiday": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "format": "date",
+            "title": "End",
+            "type": "string"
+          },
+          "start": {
+            "format": "date",
+            "title": "Start",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start",
+          "end"
+        ],
+        "title": "Holiday",
+        "type": "object"
+      },
+      "Job": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "done": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Done"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "error_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Message"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "id": {
+            "exclusiveMinimum": 0.0,
+            "title": "Id",
+            "type": "integer"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/JobKind"
+          },
+          "ref_id": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ref Id"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SyncResult"
+              },
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "生成任务返回 StudyDocReady 或课程汇总的 course_id 和 docx_path，同步任务返回 SyncResult。",
+            "examples": [
+              {
+                "courses": 1,
+                "courses_found": 1,
+                "discovered_only": false,
+                "downloaded": 2,
+                "partial": true,
+                "skipped_count": 1,
+                "skipped_items": [
+                  {
+                    "course_id": 7,
+                    "reason": "该课未开放文件列表",
+                    "title": "Files"
+                  }
+                ]
+              }
+            ],
+            "title": "Result"
+          },
+          "stage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SyncStage"
+              },
+              {
+                "$ref": "#/components/schemas/GenerateStage"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stage"
+          },
+          "status": {
+            "$ref": "#/components/schemas/JobStatus"
+          },
+          "total": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "总量未知时为 null",
+            "title": "Total"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "ref_id",
+          "status",
+          "stage",
+          "done",
+          "total",
+          "result",
+          "error_code",
+          "error_message",
+          "created_at",
+          "finished_at"
+        ],
+        "title": "Job",
+        "type": "object"
+      },
+      "JobAccepted": {
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "exclusiveMinimum": 0.0,
+            "title": "Job Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "title": "JobAccepted",
+        "type": "object"
+      },
+      "JobEvent": {
+        "additionalProperties": false,
+        "description": "SSE job data. Fetch the job resource for results and errors.",
+        "properties": {
+          "done": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Done"
+          },
+          "id": {
+            "exclusiveMinimum": 0.0,
+            "title": "Id",
+            "type": "integer"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/JobKind"
+          },
+          "ref_id": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ref Id"
+          },
+          "stage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SyncStage"
+              },
+              {
+                "$ref": "#/components/schemas/GenerateStage"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stage"
+          },
+          "status": {
+            "$ref": "#/components/schemas/JobStatus"
+          },
+          "total": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "总量未知时为 null",
+            "title": "Total"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "ref_id",
+          "status",
+          "stage",
+          "done",
+          "total"
+        ],
+        "title": "JobEvent",
+        "type": "object"
+      },
+      "JobKind": {
+        "enum": [
+          "sync",
+          "generate"
+        ],
+        "title": "JobKind",
+        "type": "string"
+      },
+      "JobStatus": {
+        "enum": [
+          "queued",
+          "running",
+          "succeeded",
+          "failed",
+          "cancelled"
+        ],
+        "title": "JobStatus",
+        "type": "string"
+      },
+      "OkResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "title": "OkResponse",
+        "type": "object"
+      },
+      "OpenRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "exclusiveMinimum": 0.0,
+            "title": "Id",
+            "type": "integer"
+          },
+          "type": {
+            "enum": [
+              "source",
+              "study_doc",
+              "course_folder"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "title": "OpenRequest",
+        "type": "object"
+      },
+      "OverviewCourse": {
+        "additionalProperties": false,
+        "properties": {
+          "course": {
+            "$ref": "#/components/schemas/CourseRef"
+          },
+          "focus_week": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "今日教学周有内容时优先，否则为本课最新有内容的周，空课为 null",
+            "title": "Focus Week"
+          },
+          "lecture": {
+            "$ref": "#/components/schemas/WeekDoc"
+          },
+          "max_week": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Week"
+          },
+          "preview": {
+            "$ref": "#/components/schemas/WeekDoc"
+          },
+          "review": {
+            "$ref": "#/components/schemas/WeekDoc"
+          },
+          "slide_count": {
+            "minimum": 0.0,
+            "title": "Slide Count",
+            "type": "integer"
+          },
+          "transcript_count": {
+            "minimum": 0.0,
+            "title": "Transcript Count",
+            "type": "integer"
+          },
+          "week_count": {
+            "description": "有课件、字幕或周文档的不同周数",
+            "minimum": 0.0,
+            "title": "Week Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "course",
+          "focus_week",
+          "week_count",
+          "max_week",
+          "slide_count",
+          "transcript_count",
+          "preview",
+          "review",
+          "lecture"
+        ],
+        "title": "OverviewCourse",
+        "type": "object"
+      },
+      "OverviewResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "assignments": {
+            "items": {
+              "$ref": "#/components/schemas/AssignmentItem"
+            },
+            "title": "Assignments",
+            "type": "array"
+          },
+          "courses": {
+            "items": {
+              "$ref": "#/components/schemas/OverviewCourse"
+            },
+            "title": "Courses",
+            "type": "array"
+          },
+          "last_synced_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Synced At"
+          },
+          "unclaimed": {
+            "items": {
+              "$ref": "#/components/schemas/UnclaimedDirectory"
+            },
+            "title": "Unclaimed",
+            "type": "array"
+          },
+          "warnings": {
+            "items": {
+              "$ref": "#/components/schemas/WarningItem"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "week": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "今日教学周有内容时优先，否则为各课 focus_week 的最大值。仅今日教学周命中时提供日期范围",
+            "title": "Week"
+          },
+          "week_end": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Week End"
+          },
+          "week_start": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Week Start"
+          }
+        },
+        "required": [
+          "week",
+          "week_start",
+          "week_end",
+          "last_synced_at",
+          "courses",
+          "assignments",
+          "unclaimed",
+          "warnings"
+        ],
+        "title": "OverviewResponse",
+        "type": "object"
+      },
+      "PasteRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "markdown": {
+            "title": "Markdown",
+            "type": "string"
+          }
+        },
+        "required": [
+          "markdown"
+        ],
+        "title": "PasteRequest",
+        "type": "object"
+      },
+      "PingEvent": {
+        "additionalProperties": false,
+        "description": "Empty JSON object sent as the SSE heartbeat.",
+        "properties": {},
+        "title": "PingEvent",
+        "type": "object"
+      },
+      "RecordingRollupGenerate": {
+        "additionalProperties": false,
+        "properties": {
+          "force": {
+            "default": false,
+            "title": "Force",
+            "type": "boolean"
+          }
+        },
+        "title": "RecordingRollupGenerate",
+        "type": "object"
+      },
+      "RecordingRollupResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "course_id": {
+            "exclusiveMinimum": 0.0,
+            "title": "Course Id",
+            "type": "integer"
+          },
+          "covered_weeks": {
+            "description": "上次成功导出的 Word 包含的周次",
+            "items": {
+              "type": "integer"
+            },
+            "title": "Covered Weeks",
+            "type": "array"
+          },
+          "docx_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Docx Path"
+          },
+          "error_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Message"
+          },
+          "incomplete_weeks": {
+            "description": "有录音但暂无完整可读字幕的周次",
+            "items": {
+              "type": "integer"
+            },
+            "title": "Incomplete Weeks",
+            "type": "array"
+          },
+          "job_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "排队或生成中的任务 ID，可通过 jobs 接口取消",
+            "title": "Job Id"
+          },
+          "markdown": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Markdown"
+          },
+          "pending_weeks": {
+            "description": "新增或变更且可蒸馏的周次",
+            "items": {
+              "type": "integer"
+            },
+            "title": "Pending Weeks",
+            "type": "array"
+          },
+          "ready_weeks": {
+            "description": "当前字幕与可用蒸馏缓存匹配的周次",
+            "items": {
+              "type": "integer"
+            },
+            "title": "Ready Weeks",
+            "type": "array"
+          },
+          "stale": {
+            "description": "有待蒸馏周、周次增删或缓存与上次导出的内容不一致",
+            "title": "Stale",
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "idle",
+              "generating",
+              "ready",
+              "failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "transcript_week_count": {
+            "title": "Transcript Week Count",
+            "type": "integer"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          },
+          "warnings": {
+            "items": {
+              "$ref": "#/components/schemas/WarningItem"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "course_id",
+          "status",
+          "covered_weeks",
+          "ready_weeks",
+          "incomplete_weeks",
+          "pending_weeks",
+          "stale",
+          "transcript_week_count",
+          "markdown",
+          "docx_path",
+          "warnings",
+          "updated_at",
+          "job_id",
+          "error_message"
+        ],
+        "title": "RecordingRollupResponse",
+        "type": "object"
+      },
+      "ScopeSlideRef": {
+        "additionalProperties": false,
+        "properties": {
+          "source_id": {
+            "exclusiveMinimum": 0.0,
+            "title": "Source Id",
+            "type": "integer"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "week": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Week"
+          }
+        },
+        "required": [
+          "source_id",
+          "week",
+          "title"
+        ],
+        "title": "ScopeSlideRef",
+        "type": "object"
+      },
+      "SecretStatus": {
+        "additionalProperties": false,
+        "properties": {
+          "configured": {
+            "title": "Configured",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "configured"
+        ],
+        "title": "SecretStatus",
+        "type": "object"
+      },
+      "SettingsPatch": {
+        "additionalProperties": false,
+        "description": "Patch only fields present in the request.",
+        "properties": {
+          "auto_generate": {
+            "default": true,
+            "description": "同步和字幕更新后自动生成。新库默认开启，已有配置或课程的旧库默认关闭",
+            "title": "Auto Generate",
+            "type": "boolean"
+          },
+          "calendar": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AcademicCalendar"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "canvas_base_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "请填写学校 Canvas 的公网 HTTPS 根地址，不含子路径、账号、查询参数或片段。留空时使用 CANVAS_KB_CANVAS_BASE_URL。",
+            "examples": [
+              "https://canvas.your-uni.edu.au"
+            ],
+            "title": "Canvas Base Url"
+          },
+          "canvas_token": {
+            "anyOf": [
+              {
+                "format": "password",
+                "type": "string",
+                "writeOnly": true
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Canvas Token",
+            "writeOnly": true
+          },
+          "canvas_token_expires_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Canvas Token Expires On"
+          },
+          "context_length": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Context Length"
+          },
+          "echo_dir": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Echo Dir"
+          },
+          "llm_api_key": {
+            "anyOf": [
+              {
+                "format": "password",
+                "type": "string",
+                "writeOnly": true
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Llm Api Key",
+            "writeOnly": true
+          },
+          "llm_base_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Llm Base Url"
+          },
+          "llm_mode": {
+            "$ref": "#/components/schemas/StudyDocMode",
+            "default": "api",
+            "description": "自动生成仅在 api 模式且模型与凭据可用时运行"
+          },
+          "llm_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Llm Model"
+          },
+          "output_dir": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Output Dir"
+          }
+        },
+        "title": "SettingsPatch",
+        "type": "object"
+      },
+      "SettingsResponse": {
+        "additionalProperties": false,
+        "description": "Effective settings with credential metadata only.",
+        "properties": {
+          "auto_generate": {
+            "default": true,
+            "description": "同步和字幕更新后自动生成。新库默认开启，已有配置或课程的旧库默认关闭",
+            "title": "Auto Generate",
+            "type": "boolean"
+          },
+          "calendar": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AcademicCalendar"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "canvas_base_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "请填写学校 Canvas 的公网 HTTPS 根地址，不含子路径、账号、查询参数或片段。留空时使用 CANVAS_KB_CANVAS_BASE_URL。",
+            "examples": [
+              "https://canvas.your-uni.edu.au"
+            ],
+            "title": "Canvas Base Url"
+          },
+          "canvas_token": {
+            "$ref": "#/components/schemas/CanvasTokenStatus"
+          },
+          "context_length": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Context Length"
+          },
+          "echo_dir": {
+            "title": "Echo Dir",
+            "type": "string"
+          },
+          "holiday_weeks": {
+            "description": "已扣除的假期周次，按自然周计",
+            "items": {
+              "type": "integer"
+            },
+            "title": "Holiday Weeks",
+            "type": "array"
+          },
+          "llm_api_key": {
+            "$ref": "#/components/schemas/SecretStatus"
+          },
+          "llm_base_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Llm Base Url"
+          },
+          "llm_mode": {
+            "$ref": "#/components/schemas/StudyDocMode",
+            "default": "api",
+            "description": "自动生成仅在 api 模式且模型与凭据可用时运行"
+          },
+          "llm_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Llm Model"
+          },
+          "output_dir": {
+            "title": "Output Dir",
+            "type": "string"
+          }
+        },
+        "required": [
+          "canvas_token",
+          "llm_api_key",
+          "output_dir",
+          "echo_dir"
+        ],
+        "title": "SettingsResponse",
+        "type": "object"
+      },
+      "Source": {
+        "additionalProperties": false,
+        "properties": {
+          "assigned_by": {
+            "$ref": "#/components/schemas/AssignedBy"
+          },
+          "bytes": {
+            "minimum": 0.0,
+            "title": "Bytes",
+            "type": "integer"
+          },
+          "course_id": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Course Id"
+          },
+          "duration_s": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration S"
+          },
+          "empty_pages": {
+            "items": {
+              "exclusiveMinimum": 0.0,
+              "type": "integer"
+            },
+            "title": "Empty Pages",
+            "type": "array"
+          },
+          "excluded": {
+            "default": false,
+            "title": "Excluded",
+            "type": "boolean"
+          },
+          "id": {
+            "exclusiveMinimum": 0.0,
+            "title": "Id",
+            "type": "integer"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/SourceKind"
+          },
+          "missing": {
+            "title": "Missing",
+            "type": "boolean"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/SourceOrigin"
+          },
+          "page_count": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page Count"
+          },
+          "recorded_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recorded On"
+          },
+          "text_status": {
+            "$ref": "#/components/schemas/TextStatus"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "week": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Week"
+          },
+          "week_hint": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Week Hint"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "text_status",
+          "empty_pages",
+          "week_hint",
+          "assigned_by",
+          "missing",
+          "course_id",
+          "week",
+          "origin",
+          "recorded_on",
+          "bytes"
+        ],
+        "title": "Source",
+        "type": "object"
+      },
+      "SourceKind": {
+        "enum": [
+          "slide",
+          "transcript",
+          "task"
+        ],
+        "title": "SourceKind",
+        "type": "string"
+      },
+      "SourceOrigin": {
+        "enum": [
+          "canvas",
+          "echo",
+          "upload"
+        ],
+        "title": "SourceOrigin",
+        "type": "string"
+      },
+      "SourcePatch": {
+        "additionalProperties": false,
+        "description": "Omit unchanged fields. A null week returns a source to its module or fallback group.",
+        "minProperties": 1,
+        "properties": {
+          "course_id": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Course Id"
+          },
+          "excluded": {
+            "default": false,
+            "title": "Excluded",
+            "type": "boolean"
+          },
+          "week": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Week"
+          }
+        },
+        "title": "SourcePatch",
+        "type": "object"
+      },
+      "SourceSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "assigned_by": {
+            "$ref": "#/components/schemas/AssignedBy"
+          },
+          "duration_s": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration S"
+          },
+          "empty_pages": {
+            "items": {
+              "exclusiveMinimum": 0.0,
+              "type": "integer"
+            },
+            "title": "Empty Pages",
+            "type": "array"
+          },
+          "excluded": {
+            "default": false,
+            "title": "Excluded",
+            "type": "boolean"
+          },
+          "id": {
+            "exclusiveMinimum": 0.0,
+            "title": "Id",
+            "type": "integer"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/SourceKind"
+          },
+          "missing": {
+            "title": "Missing",
+            "type": "boolean"
+          },
+          "page_count": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page Count"
+          },
+          "text_status": {
+            "$ref": "#/components/schemas/TextStatus"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "week_hint": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Week Hint"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "text_status",
+          "empty_pages",
+          "week_hint",
+          "assigned_by",
+          "missing"
+        ],
+        "title": "SourceSummary",
+        "type": "object"
+      },
+      "StudyDoc": {
+        "additionalProperties": false,
+        "description": "作业解析的 assignment_id 有值且 week 为空，周文档则相反。",
+        "properties": {
+          "assignment_id": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assignment Id"
+          },
+          "bundle": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Bundle"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "course_id": {
+            "exclusiveMinimum": 0.0,
+            "title": "Course Id",
+            "type": "integer"
+          },
+          "docx_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Docx Path"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "id": {
+            "exclusiveMinimum": 0.0,
+            "title": "Id",
+            "type": "integer"
+          },
+          "job_id": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Job Id"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/StudyDocKind"
+          },
+          "markdown": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "与 Word 共用审计结果的预览正文",
+            "title": "Markdown"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/StudyDocMode"
+          },
+          "raw_markdown": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "原始回复，仅用于修正回填",
+            "title": "Raw Markdown"
+          },
+          "status": {
+            "$ref": "#/components/schemas/StudyDocStatus"
+          },
+          "warnings": {
+            "items": {
+              "$ref": "#/components/schemas/WarningItem"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "week": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Week"
+          }
+        },
+        "required": [
+          "id",
+          "course_id",
+          "week",
+          "assignment_id",
+          "kind",
+          "mode",
+          "status",
+          "job_id",
+          "bundle",
+          "markdown",
+          "raw_markdown",
+          "warnings",
+          "docx_path",
+          "error_code"
+        ],
+        "title": "StudyDoc",
+        "type": "object"
+      },
+      "StudyDocAwaitingPaste": {
+        "additionalProperties": false,
+        "properties": {
+          "bundle": {
+            "$ref": "#/components/schemas/Bundle"
+          },
+          "id": {
+            "exclusiveMinimum": 0.0,
+            "title": "Id",
+            "type": "integer"
+          },
+          "status": {
+            "const": "awaiting_paste",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "bundle"
+        ],
+        "title": "StudyDocAwaitingPaste",
+        "type": "object"
+      },
+      "StudyDocCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "course_id": {
+            "exclusiveMinimum": 0.0,
+            "title": "Course Id",
+            "type": "integer"
+          },
+          "kind": {
+            "enum": [
+              "preview",
+              "review",
+              "lecture"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/StudyDocMode"
+          },
+          "source_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "exclusiveMinimum": 0.0,
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "省略时取该周全部可用材料",
+            "title": "Source Ids"
+          },
+          "week": {
+            "exclusiveMinimum": 0.0,
+            "title": "Week",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "course_id",
+          "week",
+          "kind",
+          "mode"
+        ],
+        "title": "StudyDocCreate",
+        "type": "object"
+      },
+      "StudyDocKind": {
+        "enum": [
+          "preview",
+          "review",
+          "lecture",
+          "guide"
+        ],
+        "title": "StudyDocKind",
+        "type": "string"
+      },
+      "StudyDocMode": {
+        "enum": [
+          "api",
+          "web"
+        ],
+        "title": "StudyDocMode",
+        "type": "string"
+      },
+      "StudyDocQueued": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "exclusiveMinimum": 0.0,
+            "title": "Id",
+            "type": "integer"
+          },
+          "job_id": {
+            "exclusiveMinimum": 0.0,
+            "title": "Job Id",
+            "type": "integer"
+          },
+          "status": {
+            "const": "queued",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "job_id"
+        ],
+        "title": "StudyDocQueued",
+        "type": "object"
+      },
+      "StudyDocReady": {
+        "additionalProperties": false,
+        "properties": {
+          "docx_path": {
+            "title": "Docx Path",
+            "type": "string"
+          },
+          "id": {
+            "exclusiveMinimum": 0.0,
+            "title": "Id",
+            "type": "integer"
+          },
+          "status": {
+            "const": "ready",
+            "title": "Status",
+            "type": "string"
+          },
+          "warnings": {
+            "items": {
+              "$ref": "#/components/schemas/WarningItem"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "docx_path",
+          "warnings"
+        ],
+        "title": "StudyDocReady",
+        "type": "object"
+      },
+      "StudyDocStatus": {
+        "enum": [
+          "queued",
+          "running",
+          "awaiting_paste",
+          "ready",
+          "failed"
+        ],
+        "title": "StudyDocStatus",
+        "type": "string"
+      },
+      "SyncRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "course_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "exclusiveMinimum": 0.0,
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "省略时同步所有启用课程",
+            "title": "Course Ids"
+          },
+          "discover_only": {
+            "default": false,
+            "description": "首次连接且未指定课程时，仅获取课程列表",
+            "title": "Discover Only",
+            "type": "boolean"
+          }
+        },
+        "title": "SyncRequest",
+        "type": "object"
+      },
+      "SyncResult": {
+        "additionalProperties": false,
+        "properties": {
+          "courses": {
+            "minimum": 0.0,
+            "title": "Courses",
+            "type": "integer"
+          },
+          "courses_found": {
+            "default": 0,
+            "minimum": 0.0,
+            "title": "Courses Found",
+            "type": "integer"
+          },
+          "discovered_only": {
+            "default": false,
+            "title": "Discovered Only",
+            "type": "boolean"
+          },
+          "downloaded": {
+            "minimum": 0.0,
+            "title": "Downloaded",
+            "type": "integer"
+          },
+          "partial": {
+            "title": "Partial",
+            "type": "boolean"
+          },
+          "skipped_count": {
+            "minimum": 0.0,
+            "title": "Skipped Count",
+            "type": "integer"
+          },
+          "skipped_items": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Skipped Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "courses",
+          "downloaded",
+          "partial",
+          "skipped_count",
+          "skipped_items"
+        ],
+        "title": "SyncResult",
+        "type": "object"
+      },
+      "SyncStage": {
+        "enum": [
+          "listing",
+          "downloading",
+          "extracting"
+        ],
+        "title": "SyncStage",
+        "type": "string"
+      },
+      "TestConnectionRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "target": {
+            "enum": [
+              "canvas",
+              "llm"
+            ],
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "required": [
+          "target"
+        ],
+        "title": "TestConnectionRequest",
+        "type": "object"
+      },
+      "TestConnectionResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok",
+          "message"
+        ],
+        "title": "TestConnectionResponse",
+        "type": "object"
+      },
+      "TextStatus": {
+        "enum": [
+          "pending",
+          "ok",
+          "partial",
+          "no_text",
+          "unsupported",
+          "error"
+        ],
+        "title": "TextStatus",
+        "type": "string"
+      },
+      "UnclaimedDirectory": {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "minimum": 0.0,
+            "title": "Count",
+            "type": "integer"
+          },
+          "directory": {
+            "title": "Directory",
+            "type": "string"
+          }
+        },
+        "required": [
+          "directory",
+          "count"
+        ],
+        "title": "UnclaimedDirectory",
+        "type": "object"
+      },
+      "WarningItem": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "WarningItem",
+        "type": "object"
+      },
+      "WeekDoc": {
+        "additionalProperties": false,
+        "properties": {
+          "blocked_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "examples": [
+              "no_transcript",
+              "no_slides",
+              "scans_only",
+              "transcript_pending",
+              "no_brief"
+            ],
+            "title": "Blocked Reason"
+          },
+          "doc_id": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Doc Id"
+          },
+          "ready_doc_id": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "同一作业或同一课程周次及类型最近完成的 ready 文档 ID，可打开上一版 Word",
+            "title": "Ready Doc Id"
+          },
+          "stale": {
+            "title": "Stale",
+            "type": "boolean"
+          },
+          "state": {
+            "$ref": "#/components/schemas/WeekDocState"
+          }
+        },
+        "required": [
+          "state",
+          "doc_id",
+          "stale",
+          "blocked_reason"
+        ],
+        "title": "WeekDoc",
+        "type": "object"
+      },
+      "WeekDocState": {
+        "description": "Computed UI state. An older ready document can remain available on failure.",
+        "enum": [
+          "blocked",
+          "available",
+          "generating",
+          "awaiting_paste",
+          "ready",
+          "failed"
+        ],
+        "title": "WeekDocState",
+        "type": "string"
+      }
+    }
+  },
+  "info": {
+    "title": "Canvas-KB",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/assignments": {
+      "get": {
+        "operationId": "list_assignments_api_assignments_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "course_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "exclusiveMinimum": 0,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Course Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AssignmentItem"
+                  },
+                  "title": "Response List Assignments Api Assignments Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "List Assignments",
+        "tags": [
+          "assignments"
+        ]
+      }
+    },
+    "/api/assignments/{id}": {
+      "get": {
+        "operationId": "get_assignment_api_assignments__id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "title": "Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssignmentDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "Get Assignment",
+        "tags": [
+          "assignments"
+        ]
+      },
+      "patch": {
+        "operationId": "patch_assignment_api_assignments__id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "title": "Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignmentPatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssignmentItem"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "Patch Assignment",
+        "tags": [
+          "assignments"
+        ]
+      }
+    },
+    "/api/assignments/{id}/guide": {
+      "post": {
+        "operationId": "create_guide_api_assignments__id__guide_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "title": "Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GuideRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudyDocReady"
+                }
+              }
+            },
+            "description": "无独立题干的测验，本地直接导出 Word"
+          },
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudyDocAwaitingPaste"
+                }
+              }
+            },
+            "description": "mode=web，等待回填"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudyDocQueued"
+                }
+              }
+            },
+            "description": "mode=api，已排队"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "已在生成或材料缓存不可用"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "参数无效或 no_brief"
+          }
+        },
+        "summary": "Create Guide",
+        "tags": [
+          "assignments"
+        ]
+      }
+    },
+    "/api/assignments/{id}/sources/{source_id}": {
+      "delete": {
+        "operationId": "unlink_source_api_assignments__id__sources__source_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "title": "Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "source_id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "title": "Source Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "Unlink Source",
+        "tags": [
+          "assignments"
+        ]
+      },
+      "put": {
+        "operationId": "link_source_api_assignments__id__sources__source_id__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "title": "Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "source_id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "title": "Source Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "Link Source",
+        "tags": [
+          "assignments"
+        ]
+      }
+    },
+    "/api/courses": {
+      "get": {
+        "operationId": "list_courses_api_courses_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Course"
+                  },
+                  "title": "Response List Courses Api Courses Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "List Courses",
+        "tags": [
+          "courses"
+        ]
+      },
+      "post": {
+        "operationId": "create_course_api_courses_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CourseCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Course"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "Create Course",
+        "tags": [
+          "courses"
+        ]
+      }
+    },
+    "/api/courses/{course_id}/recording-rollup": {
+      "get": {
+        "description": "按当前有效录音计算覆盖情况，不调用 AI。",
+        "operationId": "get_recording_rollup_api_courses__course_id__recording_rollup_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "course_id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "maximum": 9223372036854775807,
+              "title": "Course Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordingRollupResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "Get Recording Rollup",
+        "tags": [
+          "study_docs"
+        ]
+      }
+    },
+    "/api/courses/{course_id}/recording-rollup/generate": {
+      "post": {
+        "description": "默认只处理变动周，force=true 重新蒸馏所有可读周。",
+        "operationId": "generate_recording_rollup_api_courses__course_id__recording_rollup_generate_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "course_id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "maximum": 9223372036854775807,
+              "title": "Course Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/RecordingRollupGenerate"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobAccepted"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "already_generating，已有生成任务"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "参数无效或 no_transcript，无已归类字幕"
+          }
+        },
+        "summary": "Generate Recording Rollup",
+        "tags": [
+          "study_docs"
+        ]
+      }
+    },
+    "/api/courses/{course_id}/recording-rollup/open": {
+      "post": {
+        "description": "在本机打开最近一次成功导出的汇总 Word。",
+        "operationId": "open_recording_rollup_api_courses__course_id__recording_rollup_open_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "course_id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "maximum": 9223372036854775807,
+              "title": "Course Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "Open Recording Rollup",
+        "tags": [
+          "study_docs"
+        ]
+      }
+    },
+    "/api/courses/{course_id}/recording-rollup/paste": {
+      "post": {
+        "description": "粘贴待更新周或全量周清单及期末复习主线，复用本地缓存并导出 Word。",
+        "operationId": "paste_recording_rollup_api_courses__course_id__recording_rollup_paste_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "course_id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "maximum": 9223372036854775807,
+              "title": "Course Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordingRollupResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "材料或汇总已变化，或正在生成"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "Paste Recording Rollup",
+        "tags": [
+          "study_docs"
+        ]
+      }
+    },
+    "/api/courses/{course_id}/recording-rollup/prompt": {
+      "get": {
+        "description": "网页 AI 提示词包。默认只提供变动周字幕及旧周摘要，force=true 导出全部可读周。",
+        "operationId": "recording_rollup_prompt_api_courses__course_id__recording_rollup_prompt_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "course_id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "maximum": 9223372036854775807,
+              "title": "Course Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "force",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Force",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "Recording Rollup Prompt",
+        "tags": [
+          "study_docs"
+        ]
+      }
+    },
+    "/api/courses/{course_id}/study-docs/batch": {
+      "post": {
+        "description": "按周升序处理，单项不可生成或重复时列入 skipped。",
+        "operationId": "create_study_docs_api_courses__course_id__study_docs_batch_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "course_id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "maximum": 9223372036854775807,
+              "title": "Course Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchStudyDocCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchStudyDocResponse"
+                }
+              }
+            },
+            "description": "网页模式，等待逐周回填"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchStudyDocResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "Create Study Docs",
+        "tags": [
+          "study_docs"
+        ]
+      }
+    },
+    "/api/courses/{course_id}/study-docs/bundles.zip": {
+      "get": {
+        "operationId": "download_bundles_api_courses__course_id__study_docs_bundles_zip_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "course_id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "maximum": 9223372036854775807,
+              "title": "Course Id",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "本课程网页文档 ID，逗号分隔，1 至 30 项",
+            "in": "query",
+            "name": "doc_ids",
+            "required": true,
+            "schema": {
+              "description": "本课程网页文档 ID，逗号分隔，1 至 30 项",
+              "pattern": "^[1-9][0-9]{0,18}(,[1-9][0-9]{0,18}){0,29}$",
+              "title": "Doc Ids",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "Download Bundles",
+        "tags": [
+          "study_docs"
+        ]
+      }
+    },
+    "/api/courses/{id}": {
+      "patch": {
+        "operationId": "patch_course_api_courses__id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "title": "Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CoursePatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Course"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "Patch Course",
+        "tags": [
+          "courses"
+        ]
+      }
+    },
+    "/api/courses/{id}/weeks": {
+      "get": {
+        "operationId": "get_course_weeks_api_courses__id__weeks_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "title": "Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseWeeksResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "Get Course Weeks",
+        "tags": [
+          "courses"
+        ]
+      }
+    },
+    "/api/echo/claims": {
+      "post": {
+        "operationId": "claim_echo_directory_api_echo_claims_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EchoClaimRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "Claim Echo Directory",
+        "tags": [
+          "sources"
+        ]
+      }
+    },
+    "/api/echo/scan": {
+      "post": {
+        "operationId": "scan_echo_api_echo_scan_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EchoScanResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "Scan Echo",
+        "tags": [
+          "sources"
+        ]
+      }
+    },
+    "/api/events": {
+      "get": {
+        "description": "全局 SSE 流。响应模型描述每条事件的 data。重连后用 REST 刷新，不回放。",
+        "operationId": "events_api_events_get",
+        "responses": {
+          "200": {
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "Events",
+        "tags": [
+          "events"
+        ],
+        "x-sse-events": {
+          "changed": {
+            "$ref": "#/components/schemas/ChangedEvent"
+          },
+          "job": {
+            "$ref": "#/components/schemas/JobEvent"
+          },
+          "ping": {
+            "$ref": "#/components/schemas/PingEvent"
+          }
+        }
+      }
+    },
+    "/api/health": {
+      "get": {
+        "operationId": "health_api_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          }
+        },
+        "summary": "Health",
+        "tags": [
+          "local"
+        ]
+      }
+    },
+    "/api/jobs/cancel-batch": {
+      "post": {
+        "description": "仅取消排队或运行中的生成任务，其余编号归入 unchanged。",
+        "operationId": "cancel_batch_api_jobs_cancel_batch_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchCancelRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchCancelResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "Cancel Batch",
+        "tags": [
+          "jobs"
+        ]
+      }
+    },
+    "/api/jobs/{id}": {
+      "get": {
+        "operationId": "get_job_api_jobs__id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "title": "Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "Get Job",
+        "tags": [
+          "jobs"
+        ]
+      }
+    },
+    "/api/jobs/{id}/cancel": {
+      "post": {
+        "operationId": "cancel_job_api_jobs__id__cancel_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "title": "Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "Cancel Job",
+        "tags": [
+          "jobs"
+        ]
+      }
+    },
+    "/api/open": {
+      "post": {
+        "description": "使用系统程序打开指定资源，仅接收类型和 ID。",
+        "operationId": "open_item_api_open_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpenRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "Open Item",
+        "tags": [
+          "local"
+        ]
+      }
+    },
+    "/api/overview": {
+      "get": {
+        "operationId": "get_overview_api_overview_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OverviewResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "Get Overview",
+        "tags": [
+          "courses"
+        ]
+      }
+    },
+    "/api/settings": {
+      "get": {
+        "operationId": "get_settings_api_settings_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "Get Settings",
+        "tags": [
+          "settings"
+        ]
+      },
+      "patch": {
+        "description": "只更新提交的字段。密钥明文存于本机，仅返回配置状态。",
+        "operationId": "patch_settings_api_settings_patch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SettingsPatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "Patch Settings",
+        "tags": [
+          "settings"
+        ]
+      }
+    },
+    "/api/settings/test": {
+      "post": {
+        "operationId": "test_connection_api_settings_test_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TestConnectionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TestConnectionResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "Test Connection",
+        "tags": [
+          "settings"
+        ]
+      }
+    },
+    "/api/shutdown": {
+      "post": {
+        "operationId": "shutdown_api_shutdown_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "Shutdown",
+        "tags": [
+          "local"
+        ]
+      }
+    },
+    "/api/sources": {
+      "post": {
+        "operationId": "upload_source_api_sources_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_source_api_sources_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Source"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "Upload Source",
+        "tags": [
+          "sources"
+        ]
+      }
+    },
+    "/api/sources/{id}": {
+      "patch": {
+        "description": "人工归类，后续自动规则保留此选择。",
+        "operationId": "patch_source_api_sources__id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "title": "Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SourcePatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Source"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "Patch Source",
+        "tags": [
+          "sources"
+        ]
+      }
+    },
+    "/api/study-docs": {
+      "post": {
+        "operationId": "create_study_doc_api_study_docs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudyDocCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudyDocAwaitingPaste"
+                }
+              }
+            },
+            "description": "mode=web，等待回填"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudyDocQueued"
+                }
+              }
+            },
+            "description": "mode=api，已排队"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "已在生成或材料缓存不可用"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "Create Study Doc",
+        "tags": [
+          "study_docs"
+        ]
+      }
+    },
+    "/api/study-docs/{id}": {
+      "get": {
+        "operationId": "get_study_doc_api_study_docs__id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "title": "Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudyDoc"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "Get Study Doc",
+        "tags": [
+          "study_docs"
+        ]
+      }
+    },
+    "/api/study-docs/{id}/bundle.md": {
+      "get": {
+        "operationId": "download_bundle_api_study_docs__id__bundle_md_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "title": "Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "Download Bundle",
+        "tags": [
+          "study_docs"
+        ]
+      }
+    },
+    "/api/study-docs/{id}/paste": {
+      "post": {
+        "description": "可重复提交修正后的 Markdown。",
+        "operationId": "paste_study_doc_api_study_docs__id__paste_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "exclusiveMinimum": 0,
+              "title": "Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudyDocReady"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "参数无效或 not_a_study_doc，保留原状态"
+          }
+        },
+        "summary": "Paste Study Doc",
+        "tags": [
+          "study_docs"
+        ]
+      }
+    },
+    "/api/sync": {
+      "post": {
+        "description": "已有同步在跑时复用同一任务。",
+        "operationId": "start_sync_api_sync_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SyncRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobAccepted"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "拒绝非本机或跨源请求"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          }
+        },
+        "summary": "Start Sync",
+        "tags": [
+          "jobs"
+        ]
+      }
+    }
+  }
+}
